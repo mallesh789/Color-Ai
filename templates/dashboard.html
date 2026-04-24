@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Studio Dashboard - Color AI{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="container py-lg-5">
+        <div class="row g-4">
+            <!-- Main Prediction Studio Area -->
+            <div class="col-lg-12">
+                <div class="glass-card mb-4 border-0 shadow-lg text-center p-5 position-relative overflow-hidden">
+                    <!-- Background Accent -->
+                    <div class="position-absolute top-0 end-0 p-5 opacity-10">
+                        <i class="fas fa-magic display-1"></i>
+                    </div>
+
+                    <div class="row justify-content-center position-relative">
+                        <div class="col-lg-9">
+                            <h2 class="fw-800 mb-3 text-gradient">Neural Prediction Studio</h2>
+                            <p class="text-muted mb-5 px-lg-5">Upload your monochromatic archive to recreate the original spectral vibrancy using our advanced deep learning engine.</p>
+                            
+                            <!-- Embedded Prediction (Upload) Form -->
+                            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="text-start">
+                                <div class="upload-zone rounded-4 p-5 mb-4 text-center border-dashed position-relative" id="drop-zone">
+                                    <input type="file" name="image_file" id="image_file" class="position-absolute w-100 h-100 top-0 start-0 opacity-0 cursor-pointer" accept="image/*" required>
+                                    <div id="upload-placeholder">
+                                        <i class="fas fa-cloud-upload-alt display-2 text-primary opacity-50 mb-4 animate-float"></i>
+                                        <h5 class="fw-bold">Drag & drop source image <br><span class="text-primary small">or click to browse</span></h5>
+                                        <p class="text-muted x-small">Supported: PNG, JPG, JPEG, BMP (Max 10MB)</p>
+                                    </div>
+                                    <div id="image-preview" class="d-none">
+                                        <img src="" id="preview-img" class="img-fluid rounded-3 shadow-sm mb-3" style="max-height: 350px;">
+                                        <p class="text-dark small fw-bold" id="file-name"></p>
+                                    </div>
+                                </div>
+
+                                <div class="row g-4 mb-5">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="render_mode" class="form-label text-dark fw-bold">Output Mode</label>
+                                        <select name="render_mode" id="render_mode" class="form-select border-primary shadow-sm">
+                                            <option value="pro" selected>Pro Enhanced (Realistic)</option>
+                                            <option value="raw">Raw AI Model (Diagnostic)</option>
+                                        </select>
+                                        <small class="text-muted">Use 'Raw' to see exactly what the model learned.</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">AI PREDICTION ENGINE</label>
+                                        <select name="model_option" class="form-select py-3 rounded-3 shadow-none">
+                                            <option value="auto">Auto-Optimization (Default)</option>
+                                            <option value="tensorflow">Deep Learning (TensorFlow)</option>
+                                            <option value="opencv">Zhang et al. (OpenCV Caffe)</option>
+                                            <option value="fallback">Classic Palettizer</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">VIBRANCY SCALE</label>
+                                        <input type="range" name="strength_option" class="form-range text-primary" min="0.5" max="3.5" step="0.1" value="1.0" id="strengthRange">
+                                        <div class="d-flex justify-content-between text-muted x-small fw-bold mt-1">
+                                            <span>HISTORICAL (1:1)</span>
+                                            <span id="strengthValue">100%</span>
+                                            <span>VIVID (3.5:1)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 py-4 fw-800 h5 shadow-lg">Start Neural Prediction &rarr;</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Area (Minimized as requested "Only Prediction") -->
+            <div class="col-lg-12">
+                <div class="glass-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0 text-muted small text-uppercase ls-tight">Recent Predictions</h5>
+                        <a href="{{ url_for('history') }}" class="btn btn-link link-primary p-0 text-decoration-none small fw-bold">Studio Archive &rarr;</a>
+                    </div>
+
+                    {% if recent %}
+                        <div class="row g-3">
+                            {% for item in recent %}
+                                <div class="col-md-2 col-6">
+                                    <a href="{{ url_for('result', result_id=item.id) }}" class="text-decoration-none">
+                                        <div class="rounded-3 shadow-sm overflow-hidden mb-2" style="height: 120px; border: 1px solid var(--border);">
+                                            <img src="{{ url_for('uploads', filename=item.output_filename) }}" class="w-100 h-100 object-fit-cover transition-scale" alt="Thumb">
+                                        </div>
+                                        <p class="x-small text-muted text-center text-truncate mb-0 px-1">{{ item.output_filename[:15] }}...</p>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4 bg-white bg-opacity-5 rounded-3">
+                            <p class="text-muted small mb-0">No recent predictions found.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.fw-800 { font-weight: 800; }
+.x-small { font-size: 0.75rem; }
+.ls-tight { letter-spacing: -0.01em; }
+.border-dashed { border: 2px dashed rgba(0, 0, 0, 0.1); transition: all 0.3s ease; }
+.cursor-pointer { cursor: pointer; }
+.upload-zone:hover { border-color: var(--primary); background: rgba(251, 191, 36, 0.05); }
+.object-fit-cover { object-fit: cover; }
+.transition-scale { transition: transform 0.4s ease; }
+.transition-scale:hover { transform: scale(1.1); }
+</style>
+
+<script>
+    const fileInput = document.getElementById('image_file');
+    const previewImg = document.getElementById('preview-img');
+    const imagePreview = document.getElementById('image-preview');
+    const uploadPlaceholder = document.getElementById('upload-placeholder');
+    const fileNameText = document.getElementById('file-name');
+    const strengthRange = document.getElementById('strengthRange');
+    const strengthValue = document.getElementById('strengthValue');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                imagePreview.classList.remove('d-none');
+                uploadPlaceholder.classList.add('d-none');
+                fileNameText.textContent = fileInput.files[0].name;
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    strengthRange.addEventListener('input', function() {
+        strengthValue.textContent = Math.round(this.value * 100) + '%';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Color AI - Professional AI Image Colorization{% endblock %}
+{% block content %}
+<div class="landing-page">
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content animate-up">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <span class="badge rounded-pill px-4 py-2 border border-primary text-primary mb-4 fw-bold ls-tight" style="background: rgba(251, 191, 36, 0.1)">INNOVATION IN VISION</span>
+                    <h1 class="display-1 fw-800 mb-4 ls-tight">The Future of <br><span class="text-gradient">Historical Memory</span></h1>
+                    <p class="lead text-muted max-w-800 mx-auto mb-5 px-3">
+                        Color AI is a specialized neural workspace designed to bridge the gap between monochromatic history and vibrant reality. Our platform utilizes advanced deep learning to restore the lost spectrum of your cherished archives.
+                    </p>
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center align-items-center">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-5 py-3 shadow-lg">Proceed to Studio &rarr;</a>
+                        <a href="#how-it-works" class="btn btn-outline-light btn-lg px-5 py-3">In-Depth Exploration</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Explanation Section -->
+    <section id="how-it-works" class="py-5 bg-darker">
+        <div class="container py-5">
+            <div class="row align-items-center mb-5 pb-5">
+                <div class="col-lg-6">
+                    <h6 class="text-primary fw-bold text-uppercase ls-tight mb-3">The Core Concept</h6>
+                    <h2 class="display-4 fw-800 mb-4">Why we <span class="text-gradient">restore</span></h2>
+                    <p class="text-muted lead mb-4">
+                        Black and white photography captures luminance—the intensity of light. However, the chromatic information—the actual "color"—is physically missing from the original records. 
+                    </p>
+                    <p class="text-muted mb-5">
+                        Color AI doesn't just "paint" a photo; it **predicts** colors based on spatial patterns, textures, and semantic context learned from millions of high-resolution images. It understands that "leaves" are green and "ocean" is blue, but it also captures the subtle nuances of reflected light and skin undertones.
+                    </p>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="glass-card p-5 border-primary">
+                        <h4 class="fw-bold mb-4">Technical Stack</h4>
+                        <div class="d-flex gap-4 mb-4">
+                            <div class="icon-circle bg-primary-soft h3 mb-0"><i class="fas fa-microchip"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Dual-Engine Inference</h5>
+                                <p class="small text-muted mb-0">We utilize a hybrid of TensorFlow-based deep residual networks and OpenCV Caffe models to provide specialized restoration for different photo types.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <div class="icon-circle bg-accent-soft h3 mb-0"><i class="fas fa-layer-group"></i></div>
+                            <div>
+                                <h5 class="fw-bold mb-1">LAB Color Space Mapping</h5>
+                                <p class="small text-muted mb-0">Our AI operates in the CIELAB color space, isolating the 'L' (Lightness) from 'a' and 'b' (color channels) to ensure original photographic details remain 100% untouched.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deep Tech Row -->
+            <div class="row g-4 pt-5 border-top border-secondary border-opacity-10">
+                <div class="col-md-4">
+                    <div class="feature-box p-4 h-100">
+                        <h5 class="fw-bold mb-3"><i class="fas fa-dna text-primary me-2"></i> Genetic Accuracy</h5>
+                        <p class="small text-muted">Trained on a dataset spanning 150 years of imagery to recognize historical fashion, materials, and atmospheric conditions accurately.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box p-4 h-100">
+                        <h5 class="fw-bold mb-3"><i class="fas fa-cloud-moon text-primary me-2"></i> Context Awareness</h5>
+                        <p class="small text-muted">Our neural vision segments the image into semantic categories (skin, sky, wood, metal) to apply localized, realistic color pallets.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box p-4 h-100">
+                        <h5 class="fw-bold mb-3"><i class="fas fa-sync text-primary me-2"></i> Non-Destructive</h5>
+                        <p class="small text-muted">The original grayscale luminance is preserved. We only compute and add the missing chrominance layers for a perfect pixel blend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Mission -->
+    <section class="py-5 bg-darker">
+        <div class="container py-5 text-center">
+            <div class="max-w-800 mx-auto">
+                <h6 class="text-primary fw-bold text-uppercase ls-tight mb-3">Our Mission</h6>
+                <h2 class="display-5 fw-800 mb-4">Humanizing the <span class="text-gradient">Grayscale Archive</span></h2>
+                <p class="text-muted mb-5 lead">
+                    We believe that history is not a collection of static, gray shadows. By restoring the vibrancy of original moments, we foster a deeper emotional connection between modern generations and their ancestors. Color AI is committed to the digital preservation of human legacy through the lens of sophisticated machine intelligence.
+                </p>
+                <div class="pt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary px-5 py-3">Open Studio &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-5 my-5">
+        <div class="container">
+            <div class="glass-card bg-gradient-main text-center py-5 border-0 text-white">
+                <h2 class="display-5 fw-800 mb-4">Experience it for yourself</h2>
+                <p class="mb-5 opacity-80 px-3">Start your first restoration project and see history in a new light.</p>
+                <a href="{{ url_for('signup') }}" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold shadow-lg">Join Color AI Today</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+.bg-darker { background-color: var(--darker); }
+.bg-primary-soft { background: rgba(251, 191, 36, 0.1); }
+.bg-accent-soft { background: rgba(249, 115, 22, 0.1); }
+.fw-800 { font-weight: 800; }
+.ls-tight { letter-spacing: -0.01em; }
+</style>
+{% endblock %}

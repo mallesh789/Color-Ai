@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+opencv-python
+numpy
+Pillow
+requests
+tensorflow-cpu
+tensorboard
+tqdm

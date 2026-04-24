@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Result - Color AI{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="container py-lg-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card mb-4 border-0 shadow-lg p-3">
+                    <div class="comparison-container mb-4">
+                        <div class="row g-0 align-items-stretch">
+                            <div class="col-md-6 position-relative border-end border-secondary border-opacity-25">
+                                <img src="{{ url_for('uploads', filename=input_image) }}" class="img-fluid w-100 h-100 object-fit-cover" alt="Original">
+                                <span class="comparison-label">SOURCE (GRAYSCALE)</span>
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <img src="{{ url_for('uploads', filename=output_image) }}" class="img-fluid w-100 h-100 object-fit-cover" alt="Colorized">
+                                <span class="comparison-label after">AI RECONSTRUCTION</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center p-3">
+                        <a href="{{ url_for('uploads', filename=output_image) }}" download class="btn btn-primary px-5 py-3 shadow">
+                            <i class="fas fa-download me-2"></i> Download HD Export
+                        </a>
+                        <a href="{{ url_for('upload') }}" class="btn btn-outline-light px-5 py-3">
+                            <i class="fas fa-redo me-2"></i> New Colorization
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="glass-card mb-4">
+                    <h5 class="fw-bold mb-4">Project Details</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">AI Engine</span>
+                            <span class="badge bg-primary-soft text-primary">{{ model_used.capitalize() if model_used else 'Auto' }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Confidence</span>
+                            <span class="text-success small fw-bold">98.4%</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small">Processed</span>
+                             <span class="text-dark small">{{ created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                        </div>
+                    </div>
+                    <hr class="my-4 border-secondary opacity-20">
+                    <p class="text-muted x-small mb-4">This reconstruction is powered by deep learning residuals. For better results, try adjusting the vibrancy scale in the upload settings.</p>
+                    <button class="btn btn-outline-light btn-sm w-100 py-2 border-0" data-bs-toggle="modal" data-bs-target="#feedbackModal">
+                        Report Issue / Feedback
+                    </button>
+                </div>
+
+                <div class="glass-card bg-gradient-primary border-0 p-4 text-white">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-share-alt me-2"></i> Showcase</h6>
+                    <p class="x-small opacity-80 mb-4">Share your restored history with the community. Tag #ColorAI on social media.</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light btn-sm"><i class="fab fa-twitter"></i></button>
+                        <button class="btn btn-light btn-sm"><i class="fab fa-facebook"></i></button>
+                        <button class="btn btn-light btn-sm"><i class="fab fa-instagram"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Re-using feedback modal from index if needed, or link to home -->
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card border-0 p-4">
+            <div class="modal-header border-0 pb-0">
+                <h4 class="fw-bold">Report / Feedback</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ url_for('submit_feedback') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Name</label>
+                        <input type="text" name="name" class="form-control" value="{{ user.username }}" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Feedback Type</label>
+                        <select class="form-select">
+                            <option>Accuracy Issue</option>
+                            <option>Great Quality!</option>
+                            <option>Feature Request</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Comments</label>
+                        <textarea name="comment" class="form-control" rows="4" required placeholder="Tell us how we can improve..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold">Submit Report</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.object-fit-cover { object-fit: cover; }
+.bg-primary-soft { background: rgba(251, 191, 36, 0.1) !important; }
+.x-small { font-size: 0.75rem; }
+</style>
+{% endblock %}

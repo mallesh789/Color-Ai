@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+database.db
+models/*.caffemodel
+models/tf_colorizer.h5
+logs/
+static/uploads/
+.env

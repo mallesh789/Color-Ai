@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}User Profile - Color AI{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="container py-lg-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card border-0 shadow-lg p-5 animate-up">
+                    <div class="text-center mb-5">
+                        <div class="rounded-circle bg-gradient-main mx-auto mb-4 d-flex align-items-center justify-content-center text-white shadow" style="width: 100px; height: 100px; font-size: 3rem; font-weight: 800;">
+                            {{ user.username[0].upper() }}
+                        </div>
+                        <h2 class="fw-800 text-gradient mb-1">{{ user.username }}</h2>
+                        <p class="text-muted small">Studio Member since {{ user.created_at.strftime('%B %Y') }}</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                                <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Display Name</label>
+                                <p class="mb-0 fw-bold">{{ user.username }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                                <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Email Address</label>
+                                <p class="mb-0 fw-bold">{{ user.email }}</p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);">
+                                <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Account ID</label>
+                                <p class="mb-0 text-muted small">USER-ID-{{ "%05d"|format(user.id) }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 d-flex gap-3">
+                        <button class="btn btn-primary px-4 py-2">Update Credentials</button>
+                        <button class="btn btn-outline-light px-4 py-2">Security Settings</button>
+                    </div>
+                </div>
+
+                <div class="mt-4 glass-card border-0 p-4 bg-danger-soft d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="fw-bold mb-1 text-danger">Data Management</h6>
+                        <p class="x-small text-muted mb-0">Permanently delete your studio account and all colorization history.</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger px-3">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.fw-800 { font-weight: 800; }
+.x-small { font-size: 0.75rem; }
+.ls-tight { letter-spacing: -0.01em; }
+.bg-danger-soft { background: rgba(239, 68, 68, 0.05) !important; }
+</style>
+{% endblock %}

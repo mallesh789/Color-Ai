@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up - Color AI{% endblock %}
+{% block content %}
+<div class="auth-page py-5">
+    <div class="container py-5 d-flex justify-content-center">
+        <div class="glass-card shadow-lg p-5 w-100 animate-up" style="max-width: 500px;">
+            <div class="text-center mb-5">
+                <div class="feature-icon mx-auto mb-4" style="width: 60px; height: 60px;"><i class="fas fa-user-plus"></i></div>
+                <h2 class="fw-800 text-gradient mb-2">Create Account</h2>
+                <p class="text-muted small">Join 50k+ creators restoring history</p>
+            </div>
+            
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Username</label>
+                        <input type="text" name="username" class="form-control py-3" placeholder="Choose a handle" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Email Address</label>
+                        <input type="email" name="email" class="form-control py-3" placeholder="name@example.com" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Password</label>
+                        <input type="password" name="password" class="form-control py-3" placeholder="••••••••" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Confirm</label>
+                        <input type="password" name="confirm_password" class="form-control py-3" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="my-4">
+                    <div class="form-check small text-muted">
+                        <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                        <label class="form-check-label" for="termsCheck">
+                            I agree to the <a href="#" class="text-primary text-decoration-none">Terms of Service</a> and Privacy Policy.
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-3 mb-4 shadow">Get Started Free &rarr;</button>
+                
+                <div class="text-center">
+                    <p class="small text-muted mb-0">Already have an account? <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Sign In Instead</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.fw-800 { font-weight: 800; }
+.x-small { font-size: 0.75rem; }
+.auth-page { min-height: 90vh; display: flex; align-items: center; }
+</style>
+{% endblock %}

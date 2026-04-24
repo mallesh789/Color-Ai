@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Contact Support - Color AI{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="container py-lg-5">
+        <div class="row justify-content-center animate-up">
+            <div class="col-lg-11">
+                <div class="row g-0 rounded-4 overflow-hidden shadow-lg glass-card border-0">
+                    <!-- Left Sidebar Info -->
+                    <div class="col-md-5 bg-gradient-main d-none d-md-flex align-items-center p-5 text-white">
+                        <div>
+                            <h2 class="fw-800 mb-4 ls-tight">Get in Touch</h2>
+                            <p class="mb-5 opacity-80">Connect with our support team or technical experts for any inquiries about our AI colorization services.</p>
+                            
+                            <div class="contact-info mt-auto">
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-white rounded-circle p-2 text-primary me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <span class="small fw-bold">support@colorize.ai</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-white rounded-circle p-2 text-primary me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <span class="small fw-bold">Silicon Valley, CA</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-white rounded-circle p-2 text-primary me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <span class="small fw-bold">Mon - Fri, 9am - 6pm EST</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4">
+                                <p class="x-small opacity-70 mb-3 text-uppercase fw-bold ls-tight">Follow Our Journey</p>
+                                <div class="d-flex gap-3 h4">
+                                    <i class="fab fa-twitter"></i>
+                                    <i class="fab fa-github"></i>
+                                    <i class="fab fa-discord"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Area -->
+                    <div class="col-md-7">
+                        <div class="card-body p-5">
+                            <h3 class="fw-800 mb-3">Send us a Message</h3>
+                            <p class="text-muted small mb-5">Our team typically responds within 24-48 hours.</p>
+                            
+                            <form method="post">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Full Name</label>
+                                        <input type="text" class="form-control py-3" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Email Address</label>
+                                        <input type="email" class="form-control py-3" placeholder="john@example.com" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Inquiry Subject</label>
+                                        <select class="form-select py-3">
+                                            <option selected>General Inquiry</option>
+                                            <option>Technical Engine Support</option>
+                                            <option>Studio Billing</option>
+                                            <option>Business Partnership</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Detailed Message</label>
+                                        <textarea class="form-control" rows="5" placeholder="How can we help your restoration studio today?" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary w-100 py-3 mt-3 shadow">Send Message &rarr;</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.fw-800 { font-weight: 800; }
+.x-small { font-size: 0.75rem; }
+.ls-tight { letter-spacing: -0.01em; }
+</style>
+{% endblock %}

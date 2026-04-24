@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Login - Color AI{% endblock %}
+{% block content %}
+<div class="auth-page py-5">
+    <div class="container py-5 d-flex justify-content-center">
+        <div class="glass-card auth-form shadow-lg p-5 w-100 animate-up" style="max-width: 450px;">
+            <div class="text-center mb-5">
+                <div class="feature-icon mx-auto mb-4" style="width: 60px; height: 60px;"><i class="fas fa-lock"></i></div>
+                <h2 class="fw-800 text-gradient mb-2">Welcome Back</h2>
+                <p class="text-muted small">Access your restoration studio</p>
+            </div>
+            
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Username or Email</label>
+                    <input type="text" name="identifier" class="form-control py-3" placeholder="Enter your credentials" required>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Password</label>
+                        <a href="#" class="x-small text-primary text-decoration-none">Forgot?</a>
+                    </div>
+                    <input type="password" name="password" class="form-control py-3" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-3 mb-4 shadow">Sign In to Studio &rarr;</button>
+                <div class="text-center">
+                    <p class="small text-muted mb-0">Don't have an account? <a href="{{ url_for('signup') }}" class="fw-bold text-primary text-decoration-none">Create Studio Account</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.fw-800 { font-weight: 800; }
+.x-small { font-size: 0.75rem; }
+.auth-page { min-height: 80vh; display: flex; align-items: center; }
+</style>
+{% endblock %}
