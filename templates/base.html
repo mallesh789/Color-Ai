@@ -22,9 +22,7 @@
                     {% if session.get('user_id') %}
                         {% if user.is_admin %}
                             <!-- Admin View -->
-                            <li class="nav-item"><a class="nav-link" href="{{ url_for('history') }}">History</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_feedbacks') }}">Feedback</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_messages') }}">Messages</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}">Admin Panel</a></li>
                         {% else %}
                             <!-- Regular User View -->
                             <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>

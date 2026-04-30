@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from flask import Flask, render_template, request, redirect, url_for, flash, session, send_file
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -20,6 +20,21 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 db = SQLAlchemy(app)
 colorizer = Colorizer()
+
+# ── Jinja2 custom filter: UTC → IST (UTC+5:30) formatter ────────────────────
+IST = timedelta(hours=5, minutes=30)
+
+@app.template_filter('fmt_dt')
+def fmt_dt(value):
+    """Convert a UTC datetime to IST and return a human-readable string."""
+    if not value:
+        return '—'
+    # Attach UTC tzinfo if naive
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    ist_time = value.astimezone(timezone(IST))
+    return ist_time.strftime('%d %b %Y, %I:%M %p')
+# ─────────────────────────────────────────────────────────────────────────────
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -129,6 +144,8 @@ def login():
         if user and user.check_password(password):
             session["user_id"] = user.id
             flash(f"Welcome back, {user.username}!", "success")
+            if user.is_admin:
+                return redirect(url_for("admin_dashboard"))
             return redirect(url_for("dashboard"))
         flash("Invalid credentials. Please try again.", "danger")
 
@@ -139,6 +156,26 @@ def logout():
     session.pop("user_id", None)
     flash("You have been logged out.", "info")
     return redirect(url_for("login"))
+
+@app.route("/admin/dashboard")
+def admin_dashboard():
+    user = current_user()
+    if not user or not user.is_admin:
+        flash("Unauthorized access.", "danger")
+        return redirect(url_for("home"))
+    
+    stats = {
+        "users": User.query.count(),
+        "predictions": ColorizationResult.query.count(),
+        "feedbacks": Feedback.query.count(),
+        "messages": ContactMessage.query.count(),
+    }
+    
+    recent_feedbacks = Feedback.query.order_by(Feedback.created_at.desc()).limit(5).all()
+    recent_messages = ContactMessage.query.order_by(ContactMessage.created_at.desc()).limit(5).all()
+    
+    return render_template("admin_dashboard.html", user=user, stats=stats, recent_feedbacks=recent_feedbacks, recent_messages=recent_messages)
+
 
 @app.route("/dashboard")
 def dashboard():

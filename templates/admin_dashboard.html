@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}Admin Control Panel - Color AI{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="container py-lg-5">
+        <div class="row g-4 mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5 border-0 shadow-lg position-relative overflow-hidden">
+                    <div class="position-absolute top-0 end-0 p-5 opacity-10">
+                        <i class="fas fa-user-shield display-1"></i>
+                    </div>
+                    <div class="position-relative">
+                        <h2 class="fw-800 text-gradient mb-2">Admin Control Panel</h2>
+                        <p class="text-muted mb-0">System overview and communication management hub.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center border-0 shadow-sm">
+                    <div class="icon-box bg-primary-soft text-primary mb-3 mx-auto">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="fw-800 mb-1">{{ stats.users }}</h3>
+                    <p class="text-muted small text-uppercase fw-bold ls-tight mb-0">Total Users</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center border-0 shadow-sm">
+                    <div class="icon-box bg-success-soft text-success mb-3 mx-auto">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="fw-800 mb-1">{{ stats.predictions }}</h3>
+                    <p class="text-muted small text-uppercase fw-bold ls-tight mb-0">Predictions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center border-0 shadow-sm">
+                    <div class="icon-box bg-warning-soft text-warning mb-3 mx-auto">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="fw-800 mb-1">{{ stats.feedbacks }}</h3>
+                    <p class="text-muted small text-uppercase fw-bold ls-tight mb-0">Feedbacks</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="glass-card p-4 text-center border-0 shadow-sm">
+                    <div class="icon-box bg-info-soft text-info mb-3 mx-auto">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="fw-800 mb-1">{{ stats.messages }}</h3>
+                    <p class="text-muted small text-uppercase fw-bold ls-tight mb-0">Messages</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Recent Feedback -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 border-0 shadow-sm h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Recent Feedback</h5>
+                        <a href="{{ url_for('admin_feedbacks') }}" class="btn btn-sm btn-link text-decoration-none fw-bold">View All &rarr;</a>
+                    </div>
+                    <div class="list-group list-group-flush bg-transparent">
+                        {% if recent_feedbacks %}
+                            {% for fb in recent_feedbacks %}
+                                <div class="list-group-item bg-transparent border-0 px-0 py-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold small">{{ fb.name }}</span>
+                                        <span class="text-warning small">
+                                            {% for _ in range(fb.rating) %}⭐{% endfor %}
+                                        </span>
+                                    </div>
+                                    <p class="text-muted small mb-1">{{ fb.comment[:100] }}{% if fb.comment|length > 100 %}...{% endif %}</p>
+                                    <small class="x-small text-muted"><i class="fas fa-clock me-1 opacity-50"></i>{{ fb.created_at | fmt_dt }}</small>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center py-4">No feedback yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div class="col-lg-6">
+                <div class="glass-card p-4 border-0 shadow-sm h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">Contact Messages</h5>
+                        <a href="{{ url_for('admin_messages') }}" class="btn btn-sm btn-link text-decoration-none fw-bold">View All &rarr;</a>
+                    </div>
+                    <div class="list-group list-group-flush bg-transparent">
+                        {% if recent_messages %}
+                            {% for msg in recent_messages %}
+                                <div class="list-group-item bg-transparent border-0 px-0 py-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold small">{{ msg.name }}</span>
+                                        <span class="badge bg-primary-soft text-primary x-small">{{ msg.subject }}</span>
+                                    </div>
+                                    <p class="text-muted small mb-1">{{ msg.message[:100] }}{% if msg.message|length > 100 %}...{% endif %}</p>
+                                    <small class="x-small text-muted"><i class="fas fa-clock me-1 opacity-50"></i>{{ msg.created_at | fmt_dt }}</small>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted text-center py-4">No messages yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-size: 1.5rem;
+    }
+    .bg-primary-soft { background-color: rgba(13, 110, 253, 0.1); }
+    .bg-success-soft { background-color: rgba(25, 135, 84, 0.1); }
+    .bg-warning-soft { background-color: rgba(255, 193, 7, 0.1); }
+    .bg-info-soft { background-color: rgba(13, 202, 240, 0.1); }
+    .ls-tight { letter-spacing: -0.01em; }
+    .x-small { font-size: 0.7rem; }
+    .fw-800 { font-weight: 800; }
+</style>
+{% endblock %}

@@ -1,57 +1,247 @@
 {% extends 'base.html' %}
 {% block title %}Sign Up - Color AI{% endblock %}
 {% block content %}
-<div class="auth-page py-5">
-    <div class="container py-5 d-flex justify-content-center">
-        <div class="glass-card shadow-lg p-5 w-100 animate-up" style="max-width: 500px;">
-            <div class="text-center mb-5">
-                <div class="feature-icon mx-auto mb-4" style="width: 60px; height: 60px;"><i class="fas fa-user-plus"></i></div>
-                <h2 class="fw-800 text-gradient mb-2">Create Account</h2>
-                <p class="text-muted small">Join 50k+ creators restoring history</p>
+
+<style>
+.auth-split-page {
+    min-height: 90vh;
+    display: flex;
+    align-items: stretch;
+}
+.auth-image-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    order: 2;
+}
+@media (min-width: 992px) {
+    .auth-image-panel { display: block; }
+}
+.auth-image-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.auth-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(16,185,129,0.50) 0%, rgba(15,12,41,0.80) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+}
+.auth-image-overlay .badge-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.25);
+    margin-bottom: 1rem;
+}
+.auth-image-overlay h2 {
+    color: #fff;
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+.auth-image-overlay p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+.testimonial-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+}
+.testimonial-card p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.5rem;
+}
+.testimonial-card .stars { color: #fbbf24; font-size: 0.75rem; margin-bottom: 0.35rem; }
+.testimonial-card .author { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    order: 1;
+}
+.auth-form-inner {
+    width: 100%;
+    max-width: 460px;
+}
+.auth-form-inner .feature-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+}
+.auth-form-inner h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+.auth-form-inner .sub {
+    font-size: 0.87rem;
+    color: #9ca3af;
+    margin-bottom: 1.75rem;
+}
+.auth-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: #9ca3af;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+.form-control {
+    border-radius: 10px;
+    padding: 0.72rem 1rem;
+    font-size: 0.93rem;
+}
+.btn-signup {
+    border-radius: 12px;
+    padding: 0.85rem;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    color: #fff;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(16,185,129,0.4);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(16,185,129,0.5);
+    color: #fff;
+}
+.perks-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.perk-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    color: #10b981;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+</style>
+
+<div class="auth-split-page">
+
+    <!-- Right: Image Panel -->
+    <div class="auth-image-panel">
+        <img src="{{ url_for('static', filename='images/signup_hero.png') }}" alt="AI Color Studio">
+        <div class="auth-image-overlay">
+            <span class="badge-pill">🎨 Free Forever</span>
+            <h2>Start Colorizing<br>Your Memories Today</h2>
+            <p>Turn old black &amp; white photos into stunning, vibrant masterpieces in seconds using the power of deep learning.</p>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Absolutely mind-blowing. I colorized my grandfather's wartime photos and the family was in tears — in the best way."</p>
+                <span class="author">— Sarah K., Photographer</span>
             </div>
-            
+        </div>
+    </div>
+
+    <!-- Left: Form Panel -->
+    <div class="auth-form-panel">
+        <div class="auth-form-inner animate-up">
+            <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+            <h2 class="text-gradient">Create Account</h2>
+            <p class="sub">Join 50k+ creators restoring history with AI</p>
+
+            <div class="perks-row">
+                <div class="perk-chip"><i class="fas fa-check-circle"></i> Free to Use</div>
+                <div class="perk-chip"><i class="fas fa-check-circle"></i> No Credit Card</div>
+                <div class="perk-chip"><i class="fas fa-check-circle"></i> Instant Access</div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show py-2 mb-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert"></button>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
             <form method="post">
                 <div class="row g-3">
                     <div class="col-12">
-                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Username</label>
-                        <input type="text" name="username" class="form-control py-3" placeholder="Choose a handle" required>
+                        <label class="auth-label">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Choose a handle" required>
                     </div>
                     <div class="col-12">
-                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Email Address</label>
-                        <input type="email" name="email" class="form-control py-3" placeholder="name@example.com" required>
+                        <label class="auth-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Password</label>
-                        <input type="password" name="password" class="form-control py-3" placeholder="••••••••" required>
+                        <label class="auth-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Confirm</label>
-                        <input type="password" name="confirm_password" class="form-control py-3" placeholder="••••••••" required>
+                        <label class="auth-label">Confirm Password</label>
+                        <input type="password" name="confirm_password" class="form-control" placeholder="••••••••" required>
                     </div>
                 </div>
 
-                <div class="my-4">
+                <div class="my-3">
                     <div class="form-check small text-muted">
-                        <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                        <input class="form-check-input" type="checkbox" id="termsCheck" required>
                         <label class="form-check-label" for="termsCheck">
                             I agree to the <a href="#" class="text-primary text-decoration-none">Terms of Service</a> and Privacy Policy.
                         </label>
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100 py-3 mb-4 shadow">Get Started Free &rarr;</button>
-                
-                <div class="text-center">
-                    <p class="small text-muted mb-0">Already have an account? <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Sign In Instead</a></p>
-                </div>
+                <button type="submit" class="btn-signup mb-4">
+                    Get Started Free &nbsp;<i class="fas fa-arrow-right"></i>
+                </button>
+
+                <p class="text-center small text-muted mb-0">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Sign In Instead</a>
+                </p>
             </form>
         </div>
     </div>
-</div>
 
-<style>
-.fw-800 { font-weight: 800; }
-.x-small { font-size: 0.75rem; }
-.auth-page { min-height: 90vh; display: flex; align-items: center; }
-</style>
+</div>
 {% endblock %}

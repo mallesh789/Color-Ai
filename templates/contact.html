@@ -54,15 +54,15 @@
                                 <div class="row g-4">
                                     <div class="col-md-6">
                                         <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Full Name</label>
-                                        <input type="text" class="form-control py-3" placeholder="John Doe" required>
+                                        <input type="text" name="name" class="form-control py-3" placeholder="John Doe" required>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Email Address</label>
-                                        <input type="email" class="form-control py-3" placeholder="john@example.com" required>
+                                        <input type="email" name="email" class="form-control py-3" placeholder="john@example.com" required>
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Inquiry Subject</label>
-                                        <select class="form-select py-3">
+                                        <select name="subject" class="form-select py-3">
                                             <option selected>General Inquiry</option>
                                             <option>Technical Engine Support</option>
                                             <option>Studio Billing</option>
@@ -71,7 +71,7 @@
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label x-small text-uppercase fw-800 text-muted ls-tight">Detailed Message</label>
-                                        <textarea class="form-control" rows="5" placeholder="How can we help your restoration studio today?" required></textarea>
+                                        <textarea name="message" class="form-control" rows="5" placeholder="How can we help your restoration studio today?" required></textarea>
                                     </div>
                                     <div class="col-12">
                                         <button type="submit" class="btn btn-primary w-100 py-3 mt-3 shadow">Send Message &rarr;</button>

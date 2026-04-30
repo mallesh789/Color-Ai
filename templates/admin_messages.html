@@ -4,7 +4,12 @@
 <div class="dashboard-container">
     <div class="container py-lg-5">
         <div class="glass-card mb-4 border-0 shadow-lg p-5">
-            <h2 class="fw-800 text-gradient mb-4">Contact Messages</h2>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-800 text-gradient mb-0">Contact Messages</h2>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                    <i class="fas fa-arrow-left me-2"></i> Dashboard
+                </a>
+            </div>
             <div class="table-responsive">
                 <table class="table table-hover align-middle bg-transparent mb-0">
                     <thead class="text-muted small text-uppercase">
@@ -29,8 +34,8 @@
                                     <td class="border-0 py-3">
                                         <p class="mb-0 small opacity-75">{{ msg.message }}</p>
                                     </td>
-                                    <td class="border-0 py-3 text-muted x-small">
-                                        {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                    <td class="border-0 py-3">
+                                        <div class="x-small text-muted"><i class="fas fa-calendar-alt me-1 opacity-50"></i>{{ msg.created_at | fmt_dt }}</div>
                                     </td>
                                 </tr>
                             {% endfor %}
